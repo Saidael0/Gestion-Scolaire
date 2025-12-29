@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#request.requestURI == '/' ? 'active' : ''}"
+                       href="/">
+                        <i class="bi bi-house-door"></i> Accueil
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/eleves') ? 'active' : ''}"
+                       href="/eleves">
+                        <i class="bi bi-people"></i> Élèves
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/filieres') ? 'active' : ''}"
+                       href="/filieres">
+                        <i class="bi bi-diagram-3"></i> Filières
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.startsWith(#request.requestURI, '/cours') ? 'active' : ''}"
+                       href="/cours">
+                        <i class="bi bi-book"></i> Cours
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
